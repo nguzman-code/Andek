@@ -462,7 +462,6 @@ _FAQ_FRIO = ('¿Hay que detener la operación para instalar?', 'No. Los filtros 
 
 PAGINAS_INDUSTRIA = {
     'supermercados': {
-        'hero': 'vitrina',
         'archivo': 'industria-supermercados.html',
         'lead': 'Tecnologías que bajan el consumo de energía, las fallas y la merma en supermercados y tiendas de conveniencia. Todas se instalan sin reemplazar los equipos de frío.',
         'destacado': ('aerofoil', 'calnext', 'Aerofoil en supermercados de California'),

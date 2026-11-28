@@ -553,23 +553,15 @@ def hero_vitrina(sols):
         </div>'''
 
 
-def industria_pagina(iid, hero='logos'):
+def industria_pagina(iid):
     ind = next(i for i in INDUSTRIAS if i['id'] == iid)
     pg = PAGINAS_INDUSTRIA[iid]
     sols = soluciones_de(ind)
     n = len(sols)
-    area, tope = (14000, 80) if n == 1 else (4200, 48)
-    logos = ''.join(f'<li><a href="#sol-{s}" aria-label="{e(SOL[s]["nombre"])}">{logo_html(s, "logo-industria", area, tope)}</a></li>' for s in sols)
     boton = f'Ver las {n} soluciones' if n > 1 else f'Ver la solución'
     sol_d, ev_d, titulo_d = pg['destacado']
     d = ev(sol_d, ev_d)
-    if hero == 'vitrina':
-        lado = hero_vitrina(sols)
-    else:
-        lado = f'''<div class="logos-industria{" logos-industria--uno" if n == 1 else ""}">
-          <p class="label">Tecnologías que aplicamos</p>
-          <ul>{logos}</ul>
-        </div>'''
+    lado = hero_vitrina(sols)
     faq = ''.join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(r)}</p></details>' for i, (q, r) in enumerate(pg['faq']))
     cuerpo = f'''<section class="hero on-dark">
   {TRAMA}
@@ -577,7 +569,7 @@ def industria_pagina(iid, hero='logos'):
 {cabecera('/')}
     <div class="hero-body hero-body--interior">
       <nav aria-label="Ruta"><ol class="breadcrumb"><li><a href="/">Inicio</a></li><li><a href="/#soluciones">Industrias</a></li><li aria-current="page">{e(ind['nombre'])}</li></ol></nav>
-      <div class="hero-industria hero-industria--{hero}">
+      <div class="hero-industria hero-industria--vitrina">
         <div class="hero-industria-texto">
           <h1 class="h-display h-ficha">{e(ind['nombre'])}</h1>
           <p class="lead">{e(pg['lead'])}</p>
@@ -638,7 +630,7 @@ def main():
         (RAIZ / SOL[k]['archivo']).write_text(ficha(k), encoding='utf-8')
         print('ficha', SOL[k]['archivo'])
     for iid, pg in PAGINAS_INDUSTRIA.items():
-        (RAIZ / pg['archivo']).write_text(industria_pagina(iid, pg.get('hero', 'logos')), encoding='utf-8')
+        (RAIZ / pg['archivo']).write_text(industria_pagina(iid), encoding='utf-8')
     print('páginas de industria')
     reemplazar_bloques(RAIZ / 'index.html', {
         'ICONOS': ICONOS, 'CABECERA': cabecera(''), 'CIFRAS': cifras(), 'AREAS': areas(),
