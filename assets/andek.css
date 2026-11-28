@@ -554,7 +554,7 @@ li:not(.tl-paso):not(.breadcrumb li),
 .vitrina-nav button::before { right: 0; background: rgba(255, 255, 255, .22); }
 .vitrina-nav button span { width: 0; background: var(--senal); }
 .vitrina-nav button.is-hecho span { width: 100%; background: rgba(255, 255, 255, .6); }
-.vitrina-nav button.is-activo span { animation: vitrinaBarra 4.5s linear forwards; }
+.vitrina-nav button.is-activo span { animation: vitrinaBarra 3.8s linear forwards; }
 .vitrina.is-pausada .vitrina-nav button.is-activo span { animation-play-state: paused; }
 @keyframes vitrinaBarra { to { width: 100%; } }
 @media (max-width: 600px) {
