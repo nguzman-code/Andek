@@ -220,8 +220,8 @@ def tarjeta_detalle(sol):
         <div class="sol-marca"><h3 class="sr-only">{e(s['nombre'])}</h3>{logo_html(sol)}<span class="card-origen">{e(s['origen'])}</span></div>
         <p class="sol-titulo">{e(z['titulo'])}</p>
         <div class="sol-cols">
-          <div><span class="label">Qué pasa</span><p>{e(z['pasa'])}</p></div>
-          <div><span class="label">Qué hacemos</span><p>{e(z['hacemos'])}</p></div>
+          <div><span class="label">Problema</span><p>{e(z['pasa'])}</p></div>
+          <div><span class="label">Solución</span><p>{e(z['hacemos'])}</p></div>
         </div>
         <div class="sol-datos">
           <div class="sol-cifra"><span class="cifra-num">{e(c['num'])}</span><span class="cifra-txt">{e(c['titulo'])}</span><span class="fuente">Fuente: {e(c['fuente'])}</span></div>
