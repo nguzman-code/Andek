@@ -462,6 +462,7 @@ _FAQ_FRIO = ('¿Hay que detener la operación para instalar?', 'No. Los filtros 
 
 PAGINAS_INDUSTRIA = {
     'supermercados': {
+        'hero': 'vitrina',
         'archivo': 'industria-supermercados.html',
         'lead': 'Tecnologías que bajan el consumo de energía, las fallas y la merma en supermercados y tiendas de conveniencia. Todas se instalan sin reemplazar los equipos de frío.',
         'destacado': ('aerofoil', 'calnext', 'Aerofoil en supermercados de California'),
@@ -538,11 +539,4 @@ HERO_DATO = {
     'guardian': ('fso', 'de ahorro en motores de evaporador'),
     'nualight': ('vida', 'de vida útil (L90)'),
     'htf': ('hoffman', 'menos consumo eléctrico en climatización'),
-}
-
-# Cifras del hero en la opción "cifras" (marca, evidencia, texto corto). Si una industria no tiene, se usan sus 3 primeras marcas.
-HERO_CIFRAS = {
-    'supermercados': [('cnt', 'rewe', 'menos fallas en congeladores'),
-                      ('aerofoil', 'calnext', 'menos consumo del compresor en góndolas abiertas'),
-                      ('kenfield', 'puertas', 'puertas Kenfield suministradas a supermercados')],
 }
