@@ -477,7 +477,7 @@ li:not(.tl-paso):not(.breadcrumb li),
 @media (prefers-reduced-motion: reduce) { .megamenu, .nav-menu svg { transition: none; } }
 
 /* Descripción corta de cada industria sobre sus tarjetas */
-.tab-panel .panel-desc { margin: 0 0 24px; font-size: 16px; color: var(--pizarra-500); text-align: left; }
+.tab-panel .panel-desc { margin: 22px 0 28px; font-size: 16px; color: var(--pizarra-500); text-align: left; }
 
 /* Páginas de industria sin plano: resumen de los puntos en el hero */
 .puntos-resumen { display: flex; flex-direction: column; gap: 16px; padding: 28px; border: 1px solid rgba(255, 255, 255, .14); border-radius: var(--r); background: rgba(19, 31, 35, .6); }
