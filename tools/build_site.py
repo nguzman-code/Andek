@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from sitio_datos import (AREAS, ORDEN, SOL, TARJETAS, INDUSTRIAS, ZONAS_SUPERMERCADOS,  # noqa: E402
                          CIFRAS, EVIDENCIA_PORTADA, EVIDENCIA_SUPERMERCADOS,
                          MAPA_DESTINO, MAPA_ORIGENES, CLIENTES, PAGINAS_INDUSTRIA,
-                         DETALLE_SOLUCION, HERO_DATO, HERO_CIFRAS)
+                         DETALLE_SOLUCION, HERO_DATO)
 
 RAIZ = Path(__file__).resolve().parent.parent
 e = html.escape
@@ -530,19 +530,6 @@ def ficha(clave):
 
 # ---------- Industria: Supermercados ----------
 
-def hero_cifras(iid, sols):
-    """Opción A del hero: tres resultados con su marca y fuente."""
-    filas = HERO_CIFRAS.get(iid) or [(s, HERO_DATO[s][0], HERO_DATO[s][1]) for s in sols[:3]]
-    items = []
-    for s, eid, txt in filas:
-        c = ev(s, eid)
-        items.append(f'''<li><span class="hi-num" data-contar>{e(c['num'])}</span><span class="hi-txt">{e(txt)}</span><span class="hi-fuente"><strong>{e(SOL[s]['nombre'])}</strong> · Fuente: {e(c['fuente'])}</span></li>''')
-    return f'''<div class="hi-bloque">
-          <p class="label">Resultados de nuestras tecnologías</p>
-          <ul class="hi-cifras">{''.join(items)}</ul>
-        </div>'''
-
-
 def hero_vitrina(sols):
     """Opción B del hero: vitrina que rota por las marcas de la industria."""
     items, botones = [], []
@@ -576,9 +563,7 @@ def industria_pagina(iid, hero='logos'):
     boton = f'Ver las {n} soluciones' if n > 1 else f'Ver la solución'
     sol_d, ev_d, titulo_d = pg['destacado']
     d = ev(sol_d, ev_d)
-    if hero == 'cifras':
-        lado = hero_cifras(iid, sols)
-    elif hero == 'vitrina':
+    if hero == 'vitrina':
         lado = hero_vitrina(sols)
     else:
         lado = f'''<div class="logos-industria{" logos-industria--uno" if n == 1 else ""}">
@@ -653,12 +638,8 @@ def main():
         (RAIZ / SOL[k]['archivo']).write_text(ficha(k), encoding='utf-8')
         print('ficha', SOL[k]['archivo'])
     for iid, pg in PAGINAS_INDUSTRIA.items():
-        (RAIZ / pg['archivo']).write_text(industria_pagina(iid), encoding='utf-8')
-    # Vistas previas de las dos opciones de hero (no indexadas)
-    for letra, var in (('a', 'cifras'), ('b', 'vitrina')):
-        html = industria_pagina('supermercados', var).replace('<head>', '<head>\n  <meta name="robots" content="noindex">', 1)
-        (RAIZ / f'industria-supermercados-hero-{letra}.html').write_text(html, encoding='utf-8')
-    print('industrias y vistas previas del hero')
+        (RAIZ / pg['archivo']).write_text(industria_pagina(iid, pg.get('hero', 'logos')), encoding='utf-8')
+    print('páginas de industria')
     reemplazar_bloques(RAIZ / 'index.html', {
         'ICONOS': ICONOS, 'CABECERA': cabecera(''), 'CIFRAS': cifras(), 'AREAS': areas(),
         'PANELES': paneles(), 'EVIDENCIA': evidencia_portada(), 'MAPA': mapa(), 'CLIENTES': clientes(), 'PIE': pie(),
