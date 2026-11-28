@@ -593,8 +593,8 @@ def industria_pagina(iid, hero='logos'):
 <section class="section" id="soluciones-industria">
   <div class="container">
     <div class="section-head" style="margin-bottom:32px">
-      <p class="label">Soluciones para {e(ind['nombre'].lower())}</p>
-      <h2 class="h1">Qué pasa y qué hacemos</h2>
+      <p class="label">{n} {"tecnología" if n == 1 else "tecnologías"}</p>
+      <h2 class="h1">Lo que resolvemos en {e(ind['nombre'].lower())}</h2>
     </div>
     <div class="sol-lista">
 {chr(10).join(tarjeta_detalle(s) for s in sols)}

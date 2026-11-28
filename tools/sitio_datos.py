@@ -534,7 +534,7 @@ HERO_DATO = {
     'aerofoil': ('calnext', 'menos consumo del compresor en góndolas abiertas'),
     'clarifoil': ('ahorro', 'menos consumo de energía por puerta'),
     'kenfield': ('warwick', 'menos consumo del compresor frente a cortinas de PVC'),
-    'gelclear': ('qp34', 'de protección con una tableta por equipo'),
+    'gelclear': ('qp34', 'de protección contra el biofilm que tapa los drenajes de condensado, con una tableta por equipo'),
     'biopipe': ('fugas', 'menos fugas de agua en 16 meses'),
     'guardian': ('fso', 'de ahorro en motores de evaporador'),
     'nualight': ('vida', 'de vida útil (L90)'),
