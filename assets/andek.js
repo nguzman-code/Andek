@@ -247,3 +247,72 @@
   var anio = document.getElementById('anio');
   if (anio) anio.textContent = new Date().getFullYear();
 })();
+
+// Animaciones de la portada: aparición al hacer scroll, títulos que se escriben y barras de cifras
+(function () {
+  if (!document.querySelector('#eficiencia')) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-rv');
+
+  var observar = function (els, cb, umbral) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { cb(x.target); io.unobserve(x.target); } });
+    }, { threshold: umbral || 0.2 });
+    els.forEach(function (el) { io.observe(el); });
+  };
+  var marcar = function (el) { el.classList.add('is-visto'); };
+
+  // Títulos de sección: letra por letra
+  document.querySelectorAll('.section-head .h1, .nosotros-texto .h2, .fabricantes .h2').forEach(function (h) {
+    var texto = h.textContent;
+    h.setAttribute('aria-label', texto);
+    var i = 0;
+    h.innerHTML = texto.split(' ').map(function (pal) {
+      return '<span class="tw" aria-hidden="true">' + pal.split('').map(function (c) {
+        return '<span class="tc" style="--i:' + (i++) + '">' + c + '</span>';
+      }).join('') + '</span>';
+    }).join(' ');
+    h.classList.add('tipeo');
+  });
+
+  // Bloques que aparecen con un fundido, escalonados dentro de su grupo
+  var grupos = ['.section-head', '.cifras', '#eficiencia .grid', '#soluciones .tabs', '.nosotros-texto', '.nosotros', '.evidencia', '.contacto-texto', '.contacto'];
+  var items = ['.section-head > *', '.cifra-grande', '#eficiencia .card', '#soluciones .tabs', '.nosotros-texto > *', '.nosotros-mapa', '.fabricantes', '.ev', '.contacto-texto > *', '.contacto .form'];
+  var todos = [];
+  items.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (el.classList.contains('rv')) return;
+      var hermanos = Array.prototype.filter.call(el.parentNode.children, function (h) { return h.matches(sel); });
+      el.style.setProperty('--rv-d', (Math.min(hermanos.indexOf(el), 6) * 0.12) + 's');
+      el.classList.add('rv');
+      todos.push(el);
+    });
+  });
+  observar(todos, function (el) {
+    marcar(el);
+    el.querySelectorAll('.tipeo').forEach(marcar);
+    if (el.classList.contains('tipeo')) marcar(el);
+  }, 0.15);
+  observar(Array.prototype.filter.call(document.querySelectorAll('.tipeo'), function (h) { return !h.closest('.rv') && !h.classList.contains('rv'); }), marcar, 0.3);
+
+  // Cómo trabajamos: los pasos entran en secuencia
+  var tl = document.querySelector('[data-timeline]');
+  if (tl) observar([tl], function (el) { el.classList.add('tl-entrada'); }, 0.3);
+
+  // Barras bajo las cifras en %
+  var barras = [];
+  document.querySelectorAll('.ev-num, .card--solucion .cifra-num').forEach(function (n) {
+    var m = n.textContent.match(/(\d+(?:[.,]\d+)?)\s*%/g);
+    if (!m) return;
+    var v = parseFloat(m[m.length - 1].replace(',', '.'));
+    if (!(v > 0 && v <= 100)) return;
+    var b = document.createElement('span');
+    b.className = 'barra-cifra';
+    b.setAttribute('aria-hidden', 'true');
+    b.style.setProperty('--v', v + '%');
+    b.innerHTML = '<i></i>';
+    n.insertAdjacentElement('afterend', b);
+    barras.push(b);
+  });
+  observar(barras, marcar, 0.5);
+})();

@@ -596,3 +596,49 @@ li:not(.tl-paso):not(.breadcrumb li),
   .vitrina-foto, .vitrina-item.is-activo .vitrina-foto { transform: none; transition: none; }
   .vitrina-nav button.is-activo span { animation: none; width: 100%; }
 }
+
+/* Animaciones de la portada: aparición al hacer scroll (solo con JS activo) */
+.js-rv .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s ease var(--rv-d, 0s), transform .8s cubic-bezier(.2, .7, .2, 1) var(--rv-d, 0s); }
+.js-rv .rv.is-visto { opacity: 1; transform: none; }
+/* Títulos que se escriben letra por letra */
+.tw { white-space: nowrap; }
+.js-rv .tipeo .tc { opacity: 0; }
+.js-rv .tipeo.is-visto .tc { opacity: 1; transition: opacity .05s linear calc(var(--i) * 28ms + var(--rv-d, 0s)); }
+/* Hero: entrada escalonada */
+.hero-texto > *, .hero .grafico { opacity: 0; transform: translateY(18px); animation: rvEntra .9s cubic-bezier(.2, .7, .2, 1) forwards; }
+.hero-texto > :nth-child(2) { animation-delay: .15s; }
+.hero-texto > :nth-child(3) { animation-delay: .35s; }
+.hero-texto > :nth-child(4) { animation-delay: .5s; }
+.hero .grafico { animation-delay: .45s; }
+@keyframes rvEntra { to { opacity: 1; transform: none; } }
+/* Qué mejoramos: el ícono gira al aparecer */
+.js-rv #eficiencia .card .icon { transform: rotate(-90deg) scale(.6); opacity: 0; transition: transform .7s cubic-bezier(.3, 1.4, .5, 1) calc(var(--rv-d, 0s) + .2s), opacity .4s ease calc(var(--rv-d, 0s) + .2s); }
+.js-rv #eficiencia .card.is-visto .icon { transform: none; opacity: 1; }
+/* Soluciones: las tarjetas entran cada vez que se cambia de industria */
+.tab-panel:not([hidden]) .card { animation: rvEntra .6s cubic-bezier(.2, .7, .2, 1) both; }
+.tab-panel:not([hidden]) .card:nth-child(2) { animation-delay: .08s; }
+.tab-panel:not([hidden]) .card:nth-child(3) { animation-delay: .16s; }
+.tab-panel:not([hidden]) .card:nth-child(4) { animation-delay: .24s; }
+.tab-panel:not([hidden]) .card:nth-child(5) { animation-delay: .32s; }
+.tab-panel:not([hidden]) .card:nth-child(6) { animation-delay: .4s; }
+.tab-panel:not([hidden]) .card:nth-child(n+7) { animation-delay: .48s; }
+/* Cómo trabajamos: los pasos aparecen en secuencia, como un flujo */
+.js-rv .timeline .tl-nodo { transform: scale(.4); opacity: 0; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .3s ease, background .4s, border-color .4s, color .4s; }
+.js-rv .timeline .tl-titulo { opacity: 0; transform: translateY(10px); }
+.js-rv .timeline.tl-entrada .tl-nodo { transform: none; opacity: 1; }
+.js-rv .timeline.tl-entrada .tl-titulo { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s ease, color .4s; }
+.js-rv .timeline .tl-paso:nth-child(2) .tl-nodo, .js-rv .timeline .tl-paso:nth-child(2) .tl-titulo { transition-delay: .35s; }
+.js-rv .timeline .tl-paso:nth-child(3) .tl-nodo, .js-rv .timeline .tl-paso:nth-child(3) .tl-titulo { transition-delay: .7s; }
+.js-rv .timeline .tl-paso:nth-child(4) .tl-nodo, .js-rv .timeline .tl-paso:nth-child(4) .tl-titulo { transition-delay: 1.05s; }
+/* Barras que crecen bajo las cifras en % */
+.barra-cifra { display: block; height: 6px; margin: 10px 0 4px; border-radius: 3px; background: var(--hielo); overflow: hidden; }
+.barra-cifra i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--pizarra); transition: width 1.6s cubic-bezier(.2, .7, .2, 1) .2s; }
+.on-dark .barra-cifra { background: rgba(255, 255, 255, .12); }
+.on-dark .barra-cifra i { background: #fff; }
+.ev-num--senal + .barra-cifra i { background: var(--senal); }
+.barra-cifra.is-visto i { width: var(--v); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-texto > *, .hero .grafico, .tab-panel:not([hidden]) .card { animation: none; opacity: 1; transform: none; }
+  .js-rv .rv, .js-rv .tipeo .tc, .js-rv #eficiencia .card .icon, .js-rv .timeline .tl-nodo, .js-rv .timeline .tl-titulo { opacity: 1; transform: none; transition: none; }
+  .barra-cifra i { width: var(--v); transition: none; }
+}
